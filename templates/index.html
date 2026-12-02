@@ -136,7 +136,7 @@
     <p class="note">A recovery: the train won back 5 or more minutes between two stations. Carrying the delay forward predicts none of them.</p>
   </div>
   {% endif %}
-  {% if self_check.inside_range is not none %}
+  {% if self_check.get("inside_range") is not none %}
   <p class="note">Confidence range: {{ (self_check.inside_range * 100) | round | int }}% of live arrivals in the last
     {{ self_check.days }} days landed between P10 and P90 (target 80%).</p>
   {% endif %}

@@ -285,7 +285,7 @@
     was on 90 days of runs it never saw, separately for each train and for how far ahead the station is (next hour,
     1 to 3 hours, 3 to 8, 8 to 24, more than a day). It is narrow for the next station and wide a day ahead, because
     that is how uncertainty really grows. Trains without enough test runs use the all-trains window.
-    {% if self_check.scored and self_check.inside_range is not none %}In live use over the last {{ self_check.days }}
+    {% if self_check.scored and self_check.get("inside_range") is not none %}In live use over the last {{ self_check.days }}
     days, {{ (self_check.inside_range * 100) | round | int }}% of trains arrived inside it (target 80%).{% endif %}</p>
 </section>
 
