@@ -1,0 +1,46 @@
+# Keeps the public link live with no laptop on: every 15 minutes, load the saved (encrypted) state, record where
+# every train is, rebuild the snapshot, push it to the `live` branch (Vercel serves it), and save the state back.
+name: Live snapshot
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: state  # one job at a time touches the state branch (shared with the nightly relearn)
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      STATE_KEY: ${{ secrets.STATE_KEY }}  # decrypts the state branch; never printed
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: Git identity for the snapshot and state commits
+        run: |
+          git config user.name "QuantaBoy"
+          git config user.email "${{ github.repository_owner }}@users.noreply.github.com"
+      - run: python live/state.py load
+      - name: One live pass
+        run: |
+          python -m flask --app app run --port 5000 > flask.log 2>&1 &
+          for i in $(seq 1 90); do curl -sf -o /dev/null http://127.0.0.1:5000/docs && break; sleep 2; done
+          python live/feed.py live --once
+      - run: python live/publish.py --once
+      - run: python live/state.py save
+      - if: failure()
+        run: tail -50 flask.log || true

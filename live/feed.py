@@ -351,7 +351,7 @@ def _check():
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("mode", choices=["live", "replay", "backfill"])
+    p.add_argument("mode", choices=["live", "replay", "backfill", "relearn"])
     p.add_argument("day", nargs="?", help="replay: YYYY-MM-DD from data/trackpulse.db; backfill: first day")
     p.add_argument("last", nargs="?", help="backfill: last day (default yesterday)")
     p.add_argument("--trains", help="backfill: comma-separated train numbers (default all)")
@@ -361,6 +361,9 @@ def main():
     a = p.parse_args()
     if a.mode == "replay":
         replay(a.base, a.day or "2026-08-30", a.speed, tick_s=2)
+        return
+    if a.mode == "relearn":  # the nightly job on GitHub runs this on its own
+        relearn()
         return
     if a.mode == "backfill":
         backfill(a.day, a.last or (datetime.now(IST).date() - timedelta(days=1)).isoformat(),

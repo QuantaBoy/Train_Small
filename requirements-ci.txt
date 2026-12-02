@@ -1,0 +1,7 @@
+# Exact versions for the scheduled GitHub jobs: the saved model only loads with the library versions that wrote it.
+flask==3.1.3
+numpy==2.5.2
+scikit-learn==1.9.0
+lightgbm==4.7.0
+xgboost==3.4.1
+joblib==1.6.0

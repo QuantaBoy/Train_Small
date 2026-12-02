@@ -9,3 +9,5 @@ data/model.joblib
 data/raw/
 runs.db
 data/models.json
+data/state.key
+state/

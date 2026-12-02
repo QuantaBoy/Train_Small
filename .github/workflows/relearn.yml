@@ -1,0 +1,41 @@
+# Nightly at 03:00 IST: latest weather, retrain (a new model replaces the old one only if it is more accurate),
+# re-score accuracy and P10/P90, re-work the what-if answers, then save the (encrypted) state and publish.
+name: Nightly relearn
+
+on:
+  schedule:
+    - cron: "30 21 * * *"  # 03:00 IST
+  workflow_dispatch:
+
+concurrency:
+  group: state
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  relearn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      STATE_KEY: ${{ secrets.STATE_KEY }}  # decrypts the state branch; never printed
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: pip install -r requirements-ci.txt
+      - name: Git identity for the snapshot and state commits
+        run: |
+          git config user.name "QuantaBoy"
+          git config user.email "${{ github.repository_owner }}@users.noreply.github.com"
+      - run: python live/state.py load
+      - run: python live/feed.py relearn
+      - run: python live/state.py save
+      - run: python snapshot.py --whatif
+      - run: python live/publish.py --once
