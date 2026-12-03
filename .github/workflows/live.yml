@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+  push:  # changing this file starts a run at once
+    branches: [main]
+    paths: [.github/workflows/live.yml]
 
 concurrency:
   group: state  # one job at a time touches the state branch (shared with the nightly relearn)
