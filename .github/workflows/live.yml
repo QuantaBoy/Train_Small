@@ -1,29 +1,32 @@
-# Keeps the public link live with no laptop on: every 15 minutes, load the saved (encrypted) state, record where
-# every train is, rebuild the snapshot, push it to the `live` branch (Vercel serves it), and save the state back.
+# Keeps the public link live with no laptop on. One job runs for hours (live/loop.py: a pass every 10 minutes) and
+# then starts the next one. The timer and a push to this file are only backups that restart a broken chain.
 name: Live snapshot
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
-  push:  # changing this file starts a run at once
+  push:
     branches: [main]
-    paths: [.github/workflows/live.yml]
+    paths: [.github/workflows/live.yml, live/loop.py]
 
 concurrency:
-  group: state  # one job at a time touches the state branch (shared with the nightly relearn)
+  group: state  # one job at a time touches the state branch (shared with the nightly relearn); the next one waits
   cancel-in-progress: false
 
 permissions:
   contents: write
+  actions: write  # to start the next job
 
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 350
     env:
       STATE_KEY: ${{ secrets.STATE_KEY }}  # decrypts the state branch; never printed
+      RUN_MIN: 12  # TEST of the handover; removed afterwards
     steps:
+      - run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
@@ -38,12 +41,18 @@ jobs:
           git config user.name "QuantaBoy"
           git config user.email "${{ github.repository_owner }}@users.noreply.github.com"
       - run: python live/state.py load
-      - name: One live pass
+      - name: Live passes
+        timeout-minutes: 330
         run: |
-          python -m flask --app app run --port 5000 > flask.log 2>&1 &
-          for i in $(seq 1 90); do curl -sf -o /dev/null http://127.0.0.1:5000/docs && break; sleep 2; done
-          python live/feed.py live --once
-      - run: python live/publish.py --once
-      - run: python live/state.py save
-      - if: failure()
-        run: tail -50 flask.log || true
+          set -o pipefail
+          python live/loop.py | tee loop.log
+          echo "NEXT=$(tail -1 loop.log)" >> "$GITHUB_ENV"
+      - name: Start the next job
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A job that broke within 30 minutes does not restart itself, or it would fail in a tight circle.
+          if [ "${{ job.status }}" = "success" ] || [ $(( $(date +%s) - STARTED )) -gt 1800 ]; then
+            gh workflow run "${NEXT:-live.yml}" --repo "$GITHUB_REPOSITORY" --ref main
+          fi

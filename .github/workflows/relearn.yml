@@ -1,10 +1,9 @@
-# Nightly at 03:00 IST: latest weather, retrain (a new model replaces the old one only if it is more accurate),
-# re-score accuracy and P10/P90, re-work the what-if answers, then save the (encrypted) state and publish.
+# Nightly at 03:00 IST, started by the live job: latest weather, retrain (a new model replaces the old one only if it
+# is more accurate), re-score accuracy and P10/P90, save the (encrypted) state, re-work the what-if answers, publish.
+# The live job takes over again afterwards, whether or not this worked.
 name: Nightly relearn
 
 on:
-  schedule:
-    - cron: "30 21 * * *"  # 03:00 IST
   workflow_dispatch:
 
 concurrency:
@@ -13,11 +12,12 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   relearn:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 350
     env:
       STATE_KEY: ${{ secrets.STATE_KEY }}  # decrypts the state branch; never printed
     steps:
@@ -35,7 +35,19 @@ jobs:
           git config user.name "QuantaBoy"
           git config user.email "${{ github.repository_owner }}@users.noreply.github.com"
       - run: python live/state.py load
-      - run: python live/feed.py relearn
+      - name: Relearn
+        timeout-minutes: 240
+        continue-on-error: true
+        run: python live/feed.py relearn
       - run: python live/state.py save
-      - run: python snapshot.py --whatif
-      - run: python live/publish.py --once
+      - name: What-if answers and publish
+        timeout-minutes: 60
+        run: |
+          python snapshot.py --whatif
+          python live/publish.py --once
+          python live/state.py save
+      - name: Back to the live job
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live.yml --repo "$GITHUB_REPOSITORY" --ref main

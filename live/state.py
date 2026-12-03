@@ -11,6 +11,7 @@ limit. The branch is a single commit, force-pushed each time, so it never grows 
 """
 import io
 import os
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -22,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
 BRANCH = "state"
+WHATIF = ROOT / "public" / "whatif"  # the model's what-if answers, re-worked nightly
 BUNDLE = "state.tar.gz.enc"
 KEEP = ["model.joblib", "accuracy.json", "models.json"]  # besides the database
 
@@ -48,6 +50,9 @@ def load():
     DATA.mkdir(exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(openssl("-d", data=blob)), mode="r:gz") as tar:
         tar.extractall(DATA, filter="data")
+    if (DATA / "whatif").exists():
+        shutil.copytree(DATA / "whatif", WHATIF, dirs_exist_ok=True)
+        shutil.rmtree(DATA / "whatif")
     print("loaded state:", sorted(p.name for p in DATA.iterdir() if p.name != "state.key"))
 
 
@@ -62,6 +67,8 @@ def save():
         for name in KEEP:
             if (DATA / name).exists():
                 tar.add(DATA / name, name)
+        if WHATIF.exists():
+            tar.add(WHATIF, "whatif")
     sealed = openssl(data=buf.getvalue())
     env = {**os.environ, "GIT_INDEX_FILE": str(ROOT / ".git" / "state-index")}  # own index: main is untouched
     blob = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=ROOT, input=sealed, check=True,
