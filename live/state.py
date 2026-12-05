@@ -75,6 +75,10 @@ def save():
                           capture_output=True).stdout.decode().strip()
     git("read-tree", "--empty", env=env)
     git("update-index", "--add", "--cacheinfo", f"100644,{blob},{BUNDLE}", env=env)
+    # Vercel builds every branch it sees; this one holds only the encrypted bundle, so tell it not to try.
+    skip = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=ROOT, check=True, capture_output=True,
+                          input=b'{"git": {"deploymentEnabled": false}}').stdout.decode().strip()
+    git("update-index", "--add", "--cacheinfo", f"100644,{skip},vercel.json", env=env)
     tree = git("write-tree", env=env)
     commit = git("commit-tree", tree, "-m", f"State {datetime.now():%d %b %H:%M} (encrypted)", env=env)
     git("push", "-q", "-f", "origin", f"{commit}:refs/heads/{BRANCH}")
