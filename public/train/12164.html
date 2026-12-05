@@ -1,0 +1,1786 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <title>12164 Chennai Express · Track Pulse</title>
+  <meta name="description" content="Recovery-aware arrival times for Indian Railways coaching trains, learnt from real running.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3f8f'/%3E%3Cpath d='M6 20h6l3-9 4 13 3-7h4' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Hind:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="train-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap bar">
+      <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>Track Pulse</a>
+      <nav aria-label="Main">
+        <a href="/#live" >Live</a>
+        <a href="/#trains" aria-current="page">Trains</a>
+        <a href="/map" >Map</a>
+        <a href="/station/" >Stations</a>
+        <a href="/control" >Control</a>
+        <a href="/docs" >How it works</a>
+        <a href="/docs#api">API</a>
+      </nav>
+    </div>
+  </header>
+  <p class="snapshot" role="status">Snapshot taken 06 Dec 2026, 02:36 IST. Track Pulse updates every 5 minutes on our server; this copy shows the site as it was then.</p>
+  
+  
+
+<section class="hero train-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="/#trains">All trains</a></p>
+    <h1 class="train-title"><span class="tno">12164</span> Chennai Express</h1>
+    
+    <p class="live-note"><span class="pulse" aria-hidden="true"></span>Live: at Guntakal Jn,
+      45 min late, reported 02:20 (run that left 2026-12-05).
+      <a href="/map#12164">See the stretch it has covered on the map</a></p>
+    
+    <div class="mini-track wide" style="--at: 47.8%">
+      <span class="mt-rail"><span class="mt-done"></span><span class="mt-loco"></span></span>
+      <span class="mt-ends"><span>Chennai Central</span>
+        <span>Thane, day 2</span></span>
+    </div>
+  </div>
+</section>
+
+  <main id="main" class="wrap">
+<div class="train-bar" aria-label="Summary">
+  <span><b class="tno">12164</b> Chennai Express</span>
+  <span>Now Guntakal Jn, <b class="loss-text">45 min late</b></span>
+  <span>Thane <b>16:00</b> <b class="loss-text">1 h 23 min late</b></span>
+</div>
+<div class="train-layout">
+<aside class="side" aria-label="Summary, what if, and trains around it">
+
+
+<div class="panel summary">
+  <div>
+    <small>Expected at Thane</small>
+    <b class="big">16:00</b>
+    <span class="day-tag">Sun 6 Dec</span>
+    <span class="muted">timetable 14:37, day 2</span>
+  </div>
+  <div>
+    <small>Delay there</small>
+    <b class="big loss-text">1 h 23 min late</b>
+    <span class="muted">now 45 min late</span>
+  </div>
+  <div class="recover loss">
+    <b>Loses 38 min more</b><span>on the way: the stretches marked red are tighter than the timetable</span>
+    
+  </div>
+</div>
+
+<form class="panel where" method="get">
+  <label>Train is at
+    <select name="at">
+      
+      <option value="0" >Chennai Central (MAS)</option>
+      
+      <option value="31" >Arakkonam Jn (AJJ)</option>
+      
+      <option value="34" >Tiruttani (TRT)</option>
+      
+      <option value="40" >Puttur (PUT)</option>
+      
+      <option value="45" >Renigunta Jn (RU)</option>
+      
+      <option value="50" >Koduru (KOU)</option>
+      
+      <option value="55" >Razampeta (RJP)</option>
+      
+      <option value="62" >Cuddapah (HX)</option>
+      
+      <option value="67" >Yerraguntla (YA)</option>
+      
+      <option value="76" >Tadipatri (TU)</option>
+      
+      <option value="84" >Gooty Jn (GY)</option>
+      
+      <option value="88" selected>Guntakal Jn (GTL)</option>
+      
+      <option value="95" >Adoni (AD)</option>
+      
+      <option value="100" >Manthralayam Rd (MALM)</option>
+      
+      <option value="104" >Raichur (RC)</option>
+      
+      <option value="111" >Saidapur (SADP)</option>
+      
+      <option value="113" >Yadgir (YG)</option>
+      
+      <option value="119" >Wadi (WADI)</option>
+      
+      <option value="123" >Kalaburagi (KLBG)</option>
+      
+      <option value="139" >Solapur Jn (SUR)</option>
+      
+      <option value="178" >Pune Jn (PUNE)</option>
+      
+      <option value="196" >Lonavala (LNL)</option>
+      
+      <option value="212" >Kalyan Jn (KYN)</option>
+      
+    </select>
+  </label>
+  <label>running
+    <input type="number" name="delay" value="45" min="-60" max="600" step="1" inputmode="numeric"> min late
+  </label>
+  <button class="button">Update</button>
+</form>
+
+<section class="block" id="network">
+  <h2>Trains on the line ahead</h2>
+  <p class="note">A late train ahead holds the line for the trains behind it. These are the inputs the model sees.</p>
+  <div class="panel line-ahead">
+    
+    <p><b>1</b> reports from other trains on the next 200 km in the last 2 hours: typically
+      <b class="">+14 min</b> late, and
+      <b class="gain-text">making up time</b>.</p>
+    
+    
+    
+    
+    <h3 class="line-title">In front, same direction: can hold this train up</h3>
+    <ul class="line-list">
+      
+      <li>
+        <a href="/train/12810"><b class="tno">12810</b> Howrah Mail via Nagpur</a>
+        <span class="chip loss">1 h 37 min late</span>
+        <small class="muted line">At Chakradharpur now. Shares 1 station
+          with this train: Kalyan Jn</small>
+      </li>
+      
+      <li>
+        <a href="/train/12860"><b class="tno">12860</b> Gitanjali Express</a>
+        <span class="chip loss">1 h 34 min late</span>
+        <small class="muted line">At Raigarh now. Shares 1 station
+          with this train: Kalyan Jn</small>
+      </li>
+      
+      <li>
+        <a href="/train/12627"><b class="tno">12627</b> Karnataka Express</a>
+        <span class="chip loss">19 min late</span>
+        <small class="muted line">At Manthralayam Rd now. Shares 6 stations
+          with this train: Manthralayam Rd, Raichur, Yadgir and more</small>
+      </li>
+      
+    </ul>
+    
+    
+    
+    
+    <h3 class="line-title">Coming the other way: shares stations and platforms</h3>
+    <ul class="line-list">
+      
+      <li>
+        <a href="/train/12628"><b class="tno">12628</b> Karnataka Express</a>
+        <span class="chip loss">12 min late</span>
+        <small class="muted line">At Gwalior Jn now. Shares 7 stations
+          with this train: Solapur Jn, Kalaburagi, Wadi and more</small>
+      </li>
+      
+    </ul>
+    
+    
+  </div>
+</section>
+
+
+<section class="block" id="impact">
+  <h2>Trains this delay can hold up</h2>
+  <p class="note">Same direction, behind this train: they still have to pass the stretch it is on. If this train runs late
+    through a shared station, the train behind can be held at a signal or kept off the platform.</p>
+  <div class="panel line-ahead">
+    
+    <p class="muted">No train we follow is running behind this one on its route right now, so its delay is not passed on.</p>
+    
+  </div>
+</section>
+
+
+<p class="note">For this train, on 19828 predictions in recent runs the model never saw: average error
+  <b>15.77 min</b>, against 24.73 min when the delay is carried forward and 53.11 min for the timetable.</p>
+
+</aside>
+<div class="main-col">
+<section class="block">
+  <div class="block-head">
+    <h2>Journey</h2>
+    
+    <span class="muted">by ml model</span>
+  </div>
+  <div class="legend" aria-label="How to read the arrival range">
+    <div class="legend-bar" aria-hidden="true"><span class="lg-out">1 in 10<br>earlier</span><span class="lg-in"><i></i>8 in 10 trains arrive in here</span><span class="lg-out">1 in 10<br>later</span></div>
+    <p><b>Expected (P50)</b> is our best estimate: half of trains in this situation arrive before it, half after.
+      <b>Earliest (P10)</b> and <b>Latest (P90)</b> bound the likely window: 8 in 10 trains arrive between them.
+      The window is set from how far off the model really was on past runs, so it is wider the further ahead the station is.</p>
+  </div>
+  <div class="panel timeline-card">
+    
+    <details class="passed">
+      <summary>79 stations passed on this run, with the time it went through (~ estimated)</summary>
+      <ol class="timeline">
+        
+        <li class="stop done"><div class="t-time"><span>18:25</span><span class="loss-text" >18:33</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>MGR Chennai Central</b> <small class="muted">MAS</small>
+            <small class="loss-text">9 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:27</span><span class="loss-text" >18:35</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Basin Bridge Jn</b> <small class="muted">BBQ, runs through</small>
+            <small class="loss-text">9 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:28</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:36</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Vyasarpadi</b> <small class="muted">VPY, runs through</small>
+            <small class="loss-text">9 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:29</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:37</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Vyasarpadi Jeeva</b> <small class="muted">VJM, runs through</small>
+            <small class="loss-text">9 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:30</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:38</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Perambur</b> <small class="muted">PER, runs through</small>
+            <small class="loss-text">9 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:30</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:38</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Perambur Carriage Works</b> <small class="muted">PCW, runs through</small>
+            <small class="loss-text">9 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:31</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:39</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Perambur Loco Works</b> <small class="muted">PEW, runs through</small>
+            <small class="loss-text">9 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:33</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:41</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Villivakkam</b> <small class="muted">VLK, runs through</small>
+            <small class="loss-text">8 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:35</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:43</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Korattur</b> <small class="muted">KOTR, runs through</small>
+            <small class="loss-text">8 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:37</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:44</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Pattaravakkam</b> <small class="muted">PVM, runs through</small>
+            <small class="loss-text">8 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:38</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:45</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Ambattur</b> <small class="muted">ABU, runs through</small>
+            <small class="loss-text">8 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:40</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:47</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Tirumullaivayil</b> <small class="muted">TMVL, runs through</small>
+            <small class="loss-text">8 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:41</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:48</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Annanur</b> <small class="muted">ANNR, runs through</small>
+            <small class="loss-text">8 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:43</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:50</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Avadi</b> <small class="muted">AVD, runs through</small>
+            <small class="loss-text">7 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:45</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:52</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Hindu College</b> <small class="muted">HC, runs through</small>
+            <small class="loss-text">7 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:46</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:52</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Pattabiram</b> <small class="muted">PAB, runs through</small>
+            <small class="loss-text">7 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:48</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:54</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Nemilicherry Halt</b> <small class="muted">NEC, runs through</small>
+            <small class="loss-text">7 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:50</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:56</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Tiruninravur</b> <small class="muted">TI, runs through</small>
+            <small class="loss-text">7 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:52</span><span class="loss-text" title="Estimated from the nearest reported stations">~18:58</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Veppampattu</b> <small class="muted">VEU, runs through</small>
+            <small class="loss-text">6 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:55</span><span class="loss-text" title="Estimated from the nearest reported stations">~19:00</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Sevvapet Road</b> <small class="muted">SVR, runs through</small>
+            <small class="loss-text">6 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>18:58</span><span class="loss-text" title="Estimated from the nearest reported stations">~19:03</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Putlur Halt</b> <small class="muted">PTLR, runs through</small>
+            <small class="loss-text">6 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:00</span><span class="gain-text" title="Estimated from the nearest reported stations">~19:05</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Tiruvallur</b> <small class="muted">TRL, runs through</small>
+            <small class="gain-text">5 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:03</span><span class="gain-text" title="Estimated from the nearest reported stations">~19:08</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Egattur</b> <small class="muted">EGT, runs through</small>
+            <small class="gain-text">5 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:05</span><span class="gain-text" title="Estimated from the nearest reported stations">~19:09</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Kadambattur</b> <small class="muted">KBT, runs through</small>
+            <small class="gain-text">5 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:08</span><span class="gain-text" title="Estimated from the nearest reported stations">~19:12</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Senji Panambakkam</b> <small class="muted">SPAM, runs through</small>
+            <small class="gain-text">5 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:11</span><span class="gain-text" title="Estimated from the nearest reported stations">~19:15</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Manavur</b> <small class="muted">MAF, runs through</small>
+            <small class="gain-text">4 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:14</span><span class="gain-text" title="Estimated from the nearest reported stations">~19:17</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Tiruvalangadu</b> <small class="muted">TO, runs through</small>
+            <small class="gain-text">4 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:19</span><span class="gain-text" title="Estimated from the nearest reported stations">~19:22</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Mosur</b> <small class="muted">MSU, runs through</small>
+            <small class="gain-text">3 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:21</span><span class="gain-text" title="Estimated from the nearest reported stations">~19:24</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Puliyamangalam</b> <small class="muted">PLMG, runs through</small>
+            <small class="gain-text">3 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>19:23</span><span class="gain-text" >19:28</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Arakkonam Jn</b> <small class="muted">AJJ</small>
+            <small class="gain-text">3 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>19:38</span><span class="loss-text" >19:49</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Tiruttani</b> <small class="muted">TRT</small>
+            <small class="loss-text">9 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:46</span><span class="loss-text" >19:56</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Ponpadi</b> <small class="muted">POI, runs through</small>
+            <small class="loss-text">10 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:49</span><span class="loss-text" title="Estimated from the nearest reported stations">~20:00</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Venkatanarasimharajuvaripeta</b> <small class="muted">VKZ, runs through</small>
+            <small class="loss-text">11 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>19:52</span><span class="loss-text" title="Estimated from the nearest reported stations">~20:04</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Nagari</b> <small class="muted">NG, runs through</small>
+            <small class="loss-text">12 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>19:53</span><span class="loss-text" title="Estimated from the nearest reported stations">~20:05</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Ekambarakuppam</b> <small class="muted">EKM</small>
+            <small class="loss-text">13 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>20:02</span><span class="loss-text" >20:16</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Vepagunta</b> <small class="muted">VGA, runs through</small>
+            <small class="loss-text">15 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>20:08</span><span class="loss-text" >20:28</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Puttur</b> <small class="muted">PUT</small>
+            <small class="loss-text">18 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>20:20</span><span class="loss-text" >20:34</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Taduku</b> <small class="muted">TDK, runs through</small>
+            <small class="loss-text">14 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>20:31</span><span class="loss-text" title="Estimated from the nearest reported stations">~20:54</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Pudi</b> <small class="muted">PUDI, runs through</small>
+            <small class="loss-text">24 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>20:45</span><span class="loss-text" >21:26</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Renigunta Jn</b> <small class="muted">RU</small>
+            <small class="loss-text">37 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>21:02</span><span class="loss-text" title="Estimated from the nearest reported stations">~21:39</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Mamanduru</b> <small class="muted">MRM, runs through</small>
+            <small class="loss-text">37 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>21:10</span><span class="loss-text" title="Estimated from the nearest reported stations">~21:47</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Balapalle</b> <small class="muted">BLPE, runs through</small>
+            <small class="loss-text">38 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>21:16</span><span class="loss-text" title="Estimated from the nearest reported stations">~21:53</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Settigunta</b> <small class="muted">SF, runs through</small>
+            <small class="loss-text">38 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>21:24</span><span class="loss-text" >22:03</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Koduru</b> <small class="muted">KOU</small>
+            <small class="loss-text">38 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>21:30</span><span class="loss-text" >22:05</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Anantarajupet</b> <small class="muted">ANE, runs through</small>
+            <small class="loss-text">36 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>21:34</span><span class="loss-text" title="Estimated from the nearest reported stations">~22:10</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Obulavaripalli</b> <small class="muted">OBVP, runs through</small>
+            <small class="loss-text">37 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>21:40</span><span class="loss-text" title="Estimated from the nearest reported stations">~22:18</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Reddipalle</b> <small class="muted">RPL, runs through</small>
+            <small class="loss-text">38 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>21:42</span><span class="loss-text" title="Estimated from the nearest reported stations">~22:20</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Pullampet</b> <small class="muted">PMT, runs through</small>
+            <small class="loss-text">39 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>21:49</span><span class="loss-text" >22:30</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Razampeta</b> <small class="muted">RJP</small>
+            <small class="loss-text">40 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>21:54</span><span class="loss-text" >22:35</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Hastavaramu</b> <small class="muted">HAQ, runs through</small>
+            <small class="loss-text">41 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>22:00</span><span class="loss-text" title="Estimated from the nearest reported stations">~22:39</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Nandalur</b> <small class="muted">NRE, runs through</small>
+            <small class="loss-text">40 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>22:05</span><span class="loss-text" title="Estimated from the nearest reported stations">~22:43</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Mantapampalle</b> <small class="muted">MMPL, runs through</small>
+            <small class="loss-text">39 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>22:14</span><span class="loss-text" title="Estimated from the nearest reported stations">~22:50</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Ontimitta</b> <small class="muted">VNM, runs through</small>
+            <small class="loss-text">37 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>22:19</span><span class="loss-text" title="Estimated from the nearest reported stations">~22:54</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Bhakarapet</b> <small class="muted">BKPT, runs through</small>
+            <small class="loss-text">36 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>22:24</span><span class="loss-text" title="Estimated from the nearest reported stations">~22:58</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Kanamalo Palle</b> <small class="muted">KNLP, runs through</small>
+            <small class="loss-text">35 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>22:33</span><span class="loss-text" >23:07</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Cuddapah</b> <small class="muted">HX</small>
+            <small class="loss-text">33 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>22:40</span><span class="loss-text" >23:14</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Krishnapuram</b> <small class="muted">KPU, runs through</small>
+            <small class="loss-text">34 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>22:45</span><span class="loss-text" title="Estimated from the nearest reported stations">~23:22</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Gangayapalle</b> <small class="muted">GPY, runs through</small>
+            <small class="loss-text">37 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>22:49</span><span class="loss-text" >23:29</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Kamalapuram</b> <small class="muted">KKM, runs through</small>
+            <small class="loss-text">40 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>22:55</span><span class="loss-text" title="Estimated from the nearest reported stations">~23:42</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Yerragudipadu</b> <small class="muted">YGD, runs through</small>
+            <small class="loss-text">47 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>22:59</span><span class="loss-text" >23:52</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Yerraguntla</b> <small class="muted">YA</small>
+            <small class="loss-text">53 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>23:06</span><span class="loss-text" title="Estimated from the nearest reported stations">~23:58</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Kalamalia</b> <small class="muted">KMH, runs through</small>
+            <small class="loss-text">53 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>23:12</span><span class="loss-text" title="Estimated from the nearest reported stations">~00:04</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Muddanuru</b> <small class="muted">MOO, runs through</small>
+            <small class="loss-text">53 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>23:18</span><span class="loss-text" title="Estimated from the nearest reported stations">~00:10</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Chintakunta</b> <small class="muted">CIN, runs through</small>
+            <small class="loss-text">52 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>23:25</span><span class="loss-text" title="Estimated from the nearest reported stations">~00:17</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Mangapatnam</b> <small class="muted">MUM, runs through</small>
+            <small class="loss-text">52 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>23:32</span><span class="loss-text" title="Estimated from the nearest reported stations">~00:23</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Kondapuram</b> <small class="muted">KDP, runs through</small>
+            <small class="loss-text">52 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>23:38</span><span class="loss-text" title="Estimated from the nearest reported stations">~00:29</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Regadipalli</b> <small class="muted">RLL, runs through</small>
+            <small class="loss-text">52 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>23:44</span><span class="loss-text" title="Estimated from the nearest reported stations">~00:35</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Vanganur</b> <small class="muted">VRN, runs through</small>
+            <small class="loss-text">51 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>23:49</span><span class="loss-text" title="Estimated from the nearest reported stations">~00:40</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Challavaripalli</b> <small class="muted">CLPE, runs through</small>
+            <small class="loss-text">51 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>23:54</span><span class="loss-text" >00:45</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Tadipatri</b> <small class="muted">TU</small>
+            <small class="loss-text">51 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>00:02</span><span class="loss-text" >00:47</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Komali</b> <small class="muted">KMQA, runs through</small>
+            <small class="loss-text">45 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>00:10</span><span class="loss-text" title="Estimated from the nearest reported stations">~00:54</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Juturu</b> <small class="muted">JUR, runs through</small>
+            <small class="loss-text">44 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>00:18</span><span class="loss-text" title="Estimated from the nearest reported stations">~01:01</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Vemulapadu</b> <small class="muted">VML, runs through</small>
+            <small class="loss-text">43 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>00:25</span><span class="loss-text" title="Estimated from the nearest reported stations">~01:07</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Rayalcheruvu</b> <small class="muted">RLO, runs through</small>
+            <small class="loss-text">42 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>00:39</span><span class="loss-text" title="Estimated from the nearest reported stations">~01:19</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Jakkalacheruvu</b> <small class="muted">JKO, runs through</small>
+            <small class="loss-text">41 min late</small></div></li>
+        
+        <li class="stop done"><div class="t-time"><span>00:54</span><span class="loss-text" >01:33</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Gooty</b> <small class="muted">GY</small>
+            <small class="loss-text">39 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>01:07</span><span class="loss-text" title="Estimated from the nearest reported stations">~01:48</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Patakottacheruvu</b> <small class="muted">PLU, runs through</small>
+            <small class="loss-text">42 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>01:12</span><span class="loss-text" title="Estimated from the nearest reported stations">~01:54</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Nakkanadoddi</b> <small class="muted">NKDO, runs through</small>
+            <small class="loss-text">43 min late</small></div></li>
+        
+        <li class="stop done through"><div class="t-time"><span>01:22</span><span class="loss-text" title="Estimated from the nearest reported stations">~02:07</span></div><div class="t-rail"><i></i></div>
+          <div class="t-body"><b>Timmanacherla</b> <small class="muted">TIM, runs through</small>
+            <small class="loss-text">45 min late</small></div></li>
+        
+      </ol>
+    </details>
+    
+    <ol class="timeline">
+      <li class="stop here">
+        <div class="t-time"><span>01:25</span><span class="loss-text">02:10</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i class="train" aria-hidden="true"></i></div>
+        <div class="t-body"><b class="board">Guntakal Jn</b> <small class="muted">GTL</small>
+          <span class="chip loss">45 min late</span>
+          <small class="muted line">Last reported here</small></div>
+      </li>
+      
+      
+      <li class="leg gain">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill gain">wins back 7 min</span>
+          
+          <small class="muted">timetable 44 min, usually 36: 8 min spare</small>
+        </div>
+      </li>
+      
+      <li class="pass gone">
+        <div class="t-time"><span>01:43</span><span class="loss-text">02:26</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Nancherla <small class="muted">NLA, passed</small></div>
+      </li>
+      
+      <li class="pass gone">
+        <div class="t-time"><span>01:47</span><span class="muted">02:32</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Nemakallu <small class="muted">NMLU, passed</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>01:53</span><span class="loss-text">02:35</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Molagavalli <small class="muted">MGV</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>02:02</span><span class="loss-text">02:42</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Aspari <small class="muted">ASP</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>02:11</span><span class="loss-text">02:50</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Nagarur <small class="muted">NRR</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>02:19</span><span class="loss-text">02:57</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/AD">Adoni</a> <small class="muted">AD, day 2</small>
+          <span class="chip loss">38 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 46.7%"></i></span>
+            <span class="range-labels"><span>Earliest 02:50 <em>P10</em></span><span class="p50">Expected 02:57 <em>P50</em></span><span>Latest 03:05 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 42 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">last 14 days on this stretch -10 min, how late it is now -5 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg loss">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill loss">loses 4 min</span>
+          <small class="muted">timetable 29 min, usually 30</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>02:25</span><span class="loss-text">03:03</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Isivi <small class="muted">ESV</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>02:30</span><span class="loss-text">03:09</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kupgal <small class="muted">KGL</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>02:40</span><span class="loss-text">03:20</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kosgi <small class="muted">KO</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>02:44</span><span class="loss-text">03:25</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Iranagallu <small class="muted">EGU</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>02:49</span><span class="loss-text">03:31</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/MALM">Manthralayam Rd</a> <small class="muted">MALM, day 2</small>
+          <span class="chip loss">42 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 41.4%"></i></span>
+            <span class="range-labels"><span>Earliest 03:19 <em>P10</em></span><span class="p50">Expected 03:31 <em>P50</em></span><span>Latest 03:48 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 46 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">last 14 days on this stretch -6 min, how late it is now -5 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg gain">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill gain">wins back 16 min</span>
+          
+          <small class="muted">timetable 38 min, usually 19: 19 min spare</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>02:54</span><span class="loss-text">03:34</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Hanumapura <small class="muted">HPH</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>03:05</span><span class="loss-text">03:40</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Matmari <small class="muted">MTU</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>03:15</span><span class="loss-text">03:46</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Marichethal <small class="muted">MRC</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>03:28</span><span class="loss-text">03:54</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/RC">Raichur</a> <small class="muted">RC, day 2</small>
+          <span class="chip loss">26 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 41.4%"></i></span>
+            <span class="range-labels"><span>Earliest 03:42 <em>P10</em></span><span class="p50">Expected 03:54 <em>P50</em></span><span>Latest 04:11 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 31 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">last 14 days on this stretch -15 min, similar past runs -8 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg loss">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill loss">loses 3 min</span>
+          <small class="muted">timetable 39 min, usually 36: 4 min spare</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>03:38</span><span class="loss-text">04:04</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Yermaras <small class="muted">YS</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>03:44</span><span class="loss-text">04:11</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Chiksugar <small class="muted">CK</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>03:49</span><span class="loss-text">04:16</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Yadalapur <small class="muted">YDLP</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>03:52</span><span class="loss-text">04:19</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Krishna <small class="muted">KSN</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>04:00</span><span class="loss-text">04:28</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Chegunta <small class="muted">CGTA</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>04:09</span><span class="loss-text">04:38</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/SADP">Saidapur</a> <small class="muted">SADP, day 2</small>
+          <span class="chip loss">29 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 41.4%"></i></span>
+            <span class="range-labels"><span>Earliest 04:26 <em>P10</em></span><span class="p50">Expected 04:38 <em>P50</em></span><span>Latest 04:55 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 35 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">last 14 days on this stretch -11 min, similar past runs -8 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg ">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          
+          <small class="muted">timetable 18 min, usually 17</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>04:20</span><span class="loss-text">04:49</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Lingiri <small class="muted">LGRE</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>04:28</span><span class="loss-text">04:58</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/YG">Yadgir</a> <small class="muted">YG, day 2</small>
+          <span class="chip loss">30 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 43.6%"></i></span>
+            <span class="range-labels"><span>Earliest 04:41 <em>P10</em></span><span class="p50">Expected 04:58 <em>P50</em></span><span>Latest 05:20 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 37 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">similar past runs -9 min, last 14 days on this stretch -8 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg gain">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill gain">wins back 27 min</span>
+          
+          <small class="muted">timetable 60 min, usually 34: 26 min spare</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>04:44</span><span class="loss-text">05:07</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Thangundi <small class="muted">TGDE</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>04:58</span><span class="loss-text">05:15</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Shampurhalli <small class="muted">SPHL</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>05:09</span><span class="loss-text">05:21</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Nalwar <small class="muted">NW</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>05:17</span><span class="loss-text">05:26</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Nalwar North <small class="muted">NWRN</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>05:30</span><span class="gain-text">05:33</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/WADI">Wadi</a> <small class="muted">WADI, day 2</small>
+          <span class="chip gain">3 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 43.6%"></i></span>
+            <span class="range-labels"><span>Earliest 05:16 <em>P10</em></span><span class="p50">Expected 05:33 <em>P50</em></span><span>Latest 05:55 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 13 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">last 14 days on this stretch -26 min, similar past runs -16 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg loss">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill loss">loses 5 min</span>
+          <small class="muted">timetable 40 min, usually 34: 6 min spare</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>05:43</span><span class="gain-text">05:47</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Shahabad <small class="muted">SDB</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>05:54</span><span class="loss-text">05:59</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Martur <small class="muted">MR</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>06:03</span><span class="loss-text">06:09</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Hirenanduru <small class="muted">HQR</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>06:12</span><span class="loss-text">06:20</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/KLBG">Kalaburagi</a> <small class="muted">KLBG, day 2</small>
+          <span class="chip loss">8 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 43.6%"></i></span>
+            <span class="range-labels"><span>Earliest 06:03 <em>P10</em></span><span class="p50">Expected 06:20 <em>P50</em></span><span>Latest 06:42 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 26 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">last 14 days on this stretch -22 min, similar past runs -14 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg loss">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill loss">loses 27 min</span>
+          <small class="muted">timetable 85 min, usually 100: 15 min tight</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>06:19</span><span class="loss-text">06:28</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Bablad <small class="muted">BBD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>06:25</span><span class="loss-text">06:36</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Sawalgi <small class="muted">SVG</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>06:30</span><span class="loss-text">06:42</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Hunsihadgil <small class="muted">HHD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>06:35</span><span class="loss-text">06:49</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Ganagapur Road <small class="muted">GUR</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>06:40</span><span class="loss-text">06:55</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Gaudgaon <small class="muted">GDGN</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>06:45</span><span class="loss-text">07:02</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kulali <small class="muted">KUI</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>06:52</span><span class="loss-text">07:11</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Dudhani <small class="muted">DUD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>07:03</span><span class="loss-text">07:26</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Boroti <small class="muted">BOT</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>07:09</span><span class="loss-text">07:34</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Nagansur <small class="muted">NGS</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>07:13</span><span class="loss-text">07:39</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Akalkot Road <small class="muted">AKOR</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>07:24</span><span class="loss-text">07:53</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Tilati <small class="muted">TLT</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>07:29</span><span class="loss-text">08:00</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Hotgi <small class="muted">HG</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>07:35</span><span class="loss-text">08:08</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Tikekarwadi <small class="muted">TKWD</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>07:40</span><span class="loss-text">08:15</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/SUR">Solapur Jn</a> <small class="muted">SUR, day 2</small>
+          <span class="chip loss">35 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 43.6%"></i></span>
+            <span class="range-labels"><span>Earliest 07:58 <em>P10</em></span><span class="p50">Expected 08:15 <em>P50</em></span><span>Latest 08:37 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 43 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">how late it is now -8 min, similar past runs -8 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg gain">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill gain">wins back 4 min</span>
+          
+          <small class="muted">timetable 235 min, usually 220: 15 min spare</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>07:51</span><span class="loss-text">08:25</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Bale <small class="muted">BALE</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>08:00</span><span class="loss-text">08:34</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Pakni <small class="muted">PK</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>08:08</span><span class="loss-text">08:42</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Mundhewadi <small class="muted">MVE</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>08:15</span><span class="loss-text">08:49</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Mohol <small class="muted">MO</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>08:23</span><span class="loss-text">08:57</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Malikpeth <small class="muted">MKPT</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>08:29</span><span class="loss-text">09:03</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Angar <small class="muted">AAG</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>08:35</span><span class="loss-text">09:09</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Vakav <small class="muted">WKA</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>08:41</span><span class="loss-text">09:15</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Madha <small class="muted">MA</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>08:48</span><span class="loss-text">09:21</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Wadsinge <small class="muted">WDS</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>08:56</span><span class="loss-text">09:29</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kurduvadi Jn <small class="muted">KWV</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>09:04</span><span class="loss-text">09:37</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Dhavalas <small class="muted">DHS</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>09:12</span><span class="loss-text">09:45</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kem <small class="muted">KEM</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>09:19</span><span class="loss-text">09:52</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Bhalwani <small class="muted">BLNI</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>09:26</span><span class="loss-text">09:59</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Jeur <small class="muted">JEUR</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>09:34</span><span class="loss-text">10:07</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Pophlaj <small class="muted">PPJ</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>09:43</span><span class="loss-text">10:15</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Washimbe <small class="muted">WSB</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>09:49</span><span class="loss-text">10:21</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kettur (Parewadi) <small class="muted">KEU</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>09:57</span><span class="loss-text">10:29</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Jinti Road <small class="muted">JNTR</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>10:08</span><span class="loss-text">10:40</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Bhigwan <small class="muted">BGVN</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>10:15</span><span class="loss-text">10:47</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Malthan <small class="muted">MLM</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>10:23</span><span class="loss-text">10:55</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Boribial <small class="muted">BRB</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>10:32</span><span class="loss-text">11:04</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Daund Jn <small class="muted">DD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>10:34</span><span class="loss-text">11:06</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Daund Jn A Cabin <small class="muted">DDAC</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>10:43</span><span class="loss-text">11:14</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Patas <small class="muted">PAA</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>10:47</span><span class="loss-text">11:18</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kadethan <small class="muted">KDTN</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>10:52</span><span class="loss-text">11:23</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kedgaon <small class="muted">KDG</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>10:57</span><span class="loss-text">11:28</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Khutbav <small class="muted">KTT</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:03</span><span class="loss-text">11:34</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Yevat <small class="muted">YT</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:14</span><span class="loss-text">11:45</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Uruli <small class="muted">URI</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:25</span><span class="loss-text">11:56</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Loni <small class="muted">LONI</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:30</span><span class="loss-text">12:01</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Manjari Budruk <small class="muted">MJBK</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:35</span><span class="loss-text">12:06</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Hadapsar <small class="muted">HDP</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>11:40</span><span class="loss-text">12:11</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/PUNE">Pune Jn</a> <small class="muted">PUNE, day 2</small>
+          <span class="chip loss">31 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 30.6%"></i></span>
+            <span class="range-labels"><span>Earliest 11:49 <em>P10</em></span><span class="p50">Expected 12:11 <em>P50</em></span><span>Latest 13:01 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 1 h 22 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">similar past runs -11 min, how late it is now -9 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg loss">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill loss">loses 21 min</span>
+          <small class="muted">timetable 55 min, usually 55</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:47</span><span class="loss-text">12:18</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Shivaji Nagar <small class="muted">SVJR</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:50</span><span class="loss-text">12:23</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Khadki <small class="muted">KK</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:52</span><span class="loss-text">12:25</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Dapodi <small class="muted">DAPD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:55</span><span class="loss-text">12:29</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kasar Wadi <small class="muted">KSWD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:57</span><span class="loss-text">12:32</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Pimpri <small class="muted">PMP</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>11:59</span><span class="loss-text">12:35</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Chinchvad <small class="muted">CCH</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:02</span><span class="loss-text">12:39</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Akurdi <small class="muted">AKRD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:06</span><span class="loss-text">12:45</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Dehu Road <small class="muted">DEHR</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:09</span><span class="loss-text">12:49</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Begdewadi <small class="muted">BGWI</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:09</span><span class="loss-text">12:49</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Shelarwadi <small class="muted">SLRW</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:12</span><span class="loss-text">12:53</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Ghorawadi <small class="muted">GRWD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:14</span><span class="loss-text">12:56</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Talegaon <small class="muted">TGN</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:18</span><span class="loss-text">13:01</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Vadgaon <small class="muted">VDN</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:22</span><span class="loss-text">13:07</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kanhe <small class="muted">KNHE</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:26</span><span class="loss-text">13:12</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kamshet <small class="muted">KMST</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:33</span><span class="loss-text">13:22</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Malavli <small class="muted">MVL</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>12:40</span><span class="loss-text">13:32</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/LNL">Lonavala</a> <small class="muted">LNL, day 2</small>
+          <span class="chip loss">52 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 30.6%"></i></span>
+            <span class="range-labels"><span>Earliest 13:10 <em>P10</em></span><span class="p50">Expected 13:32 <em>P50</em></span><span>Latest 14:22 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 1 h 13 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">last 14 days on this stretch +18 min, how late it is now -9 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg loss">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill loss">loses 23 min</span>
+          <small class="muted">timetable 95 min, usually 106: 11 min tight</small>
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:47</span><span class="loss-text">13:40</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Khandala <small class="muted">KAD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>12:53</span><span class="loss-text">13:47</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Monkey Hill <small class="muted">MHLC</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>13:01</span><span class="loss-text">13:57</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Thakurvadi <small class="muted">TKW</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>13:13</span><span class="loss-text">14:12</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Palasdari <small class="muted">PDI</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>13:17</span><span class="loss-text">14:17</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Karjat <small class="muted">KJT</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>13:26</span><span class="loss-text">14:28</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Bhivpuri Road <small class="muted">BVS</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>13:34</span><span class="loss-text">14:38</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Neral <small class="muted">NRL</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>13:40</span><span class="loss-text">14:45</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Shelu <small class="muted">SHLU</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>13:45</span><span class="loss-text">14:52</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Vangni <small class="muted">VGI</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>13:59</span><span class="loss-text">15:09</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Badlapur <small class="muted">BUD</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>14:09</span><span class="loss-text">15:21</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Ambarnath <small class="muted">ABH</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>14:12</span><span class="loss-text">15:25</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Ulhasnagar <small class="muted">ULNR</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>14:14</span><span class="loss-text">15:28</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Vithalwadi <small class="muted">VLDI</small></div>
+      </li>
+      
+      <li class="stop">
+        <div class="t-time"><span>14:17</span><span class="loss-text">15:32</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/KYN">Kalyan Jn</a> <small class="muted">KYN, day 2</small>
+          <span class="chip loss">1 h 15 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 30.6%"></i></span>
+            <span class="range-labels"><span>Earliest 15:10 <em>P10</em></span><span class="p50">Expected 15:32 <em>P50</em></span><span>Latest 16:22 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 48 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">last 14 days on this stretch +32 min, this train and section +7 min</small>
+        </div>
+      </li>
+      
+      
+      <li class="leg loss">
+        <div class="t-time"></div><div class="t-rail"></div>
+        <div class="t-body">
+          <span class="pill loss">loses 8 min</span>
+          
+        </div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>14:23</span><span class="loss-text">15:39</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Thakurli <small class="muted">THK</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>14:24</span><span class="loss-text">15:41</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Dombivli <small class="muted">DI</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>14:25</span><span class="loss-text">15:42</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kopar <small class="muted">KOPR</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>14:29</span><span class="loss-text">15:48</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Diva <small class="muted">DIVA</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>14:31</span><span class="loss-text">15:51</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Mumbra <small class="muted">MBQ</small></div>
+      </li>
+      
+      <li class="pass">
+        <div class="t-time"><span>14:35</span><span class="loss-text">15:57</span></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body">Kalwa <small class="muted">KLVA</small></div>
+      </li>
+      
+      <li class="stop end">
+        <div class="t-time"><span>14:37</span><span class="loss-text">16:00</span><small class="day-tag">Sun 6 Dec</small></div>
+        <div class="t-rail"><i></i></div>
+        <div class="t-body"><a class="board" href="/station/TNA">Thane</a> <small class="muted">TNA, day 2</small>
+          <span class="chip loss">1 h 23 min late</span>
+          
+          
+          <span class="range" title="8 in 10 trains arrive between P10 and P90">
+            <span class="range-bar" aria-hidden="true"><i style="left: 30.6%"></i></span>
+            <span class="range-labels"><span>Earliest 15:38 <em>P10</em></span><span class="p50">Expected 16:00 <em>P50</em></span><span>Latest 16:50 <em>P90</em></span></span>
+          </span>
+          
+          <small class="others line">Others: RailRadar says 1 h 34 min late, carrying today's delay says 45 min late</small>
+          
+          <small class="why muted">last 14 days on this stretch +39 min, this train and section +9 min</small>
+        </div>
+      </li>
+      
+    </ol>
+  </div>
+  <p class="note">Green and red between stations: minutes the train is predicted to win back or lose on that stretch.
+    Small text under a delay: what moved that prediction most. <a href="/docs#why">How reasons are worked out</a></p>
+</section>
+
+
+<section class="block" id="recovery">
+  <h2>Where Chennai Express wins back time</h2>
+  <p class="note">In the last 90 days of runs the model never learnt from, this train won back 5 or more minutes between
+    two stations 636 times.</p>
+  <div class="rec-stats">
+    <p><b>70%</b> of those recoveries predicted by Track Pulse</p>
+    <p><b>83%</b> of predicted recoveries that really happened</p>
+    <p><b>0%</b> predicted by carrying the delay forward, which assumes a late train never catches up</p>
+  </div>
+  
+  <div class="panel">
+    <h3 class="rec-title">Stretches where it recovers most</h3>
+    <ul class="rec-list">
+      
+      
+      <li>
+        <span class="rec-name"><b class="board">Yadgir</b> to <b class="board">Wadi</b></span>
+        <span class="rec-bars" aria-hidden="true">
+          <i class="real" style="width: 100.0%"></i>
+          <i class="pred" style="width: 94.5%"></i>
+        </span>
+        <span class="rec-num">wins back <b>26 min</b> on average, we predict <b>24 min</b>
+          <small class="muted">(76 tests)</small></span>
+      </li>
+      
+      <li>
+        <span class="rec-name"><b class="board">Tadipatri</b> to <b class="board">Gooty Jn</b></span>
+        <span class="rec-bars" aria-hidden="true">
+          <i class="real" style="width: 69.5%"></i>
+          <i class="pred" style="width: 69.5%"></i>
+        </span>
+        <span class="rec-num">wins back <b>18 min</b> on average, we predict <b>18 min</b>
+          <small class="muted">(77 tests)</small></span>
+      </li>
+      
+      <li>
+        <span class="rec-name"><b class="board">Manthralayam Rd</b> to <b class="board">Raichur</b></span>
+        <span class="rec-bars" aria-hidden="true">
+          <i class="real" style="width: 67.2%"></i>
+          <i class="pred" style="width: 64.5%"></i>
+        </span>
+        <span class="rec-num">wins back <b>17 min</b> on average, we predict <b>16 min</b>
+          <small class="muted">(76 tests)</small></span>
+      </li>
+      
+      <li>
+        <span class="rec-name"><b class="board">Solapur Jn</b> to <b class="board">Pune Jn</b></span>
+        <span class="rec-bars" aria-hidden="true">
+          <i class="real" style="width: 53.1%"></i>
+          <i class="pred" style="width: 59.4%"></i>
+        </span>
+        <span class="rec-num">wins back <b>14 min</b> on average, we predict <b>15 min</b>
+          <small class="muted">(74 tests)</small></span>
+      </li>
+      
+      <li>
+        <span class="rec-name"><b class="board">Puttur</b> to <b class="board">Renigunta Jn</b></span>
+        <span class="rec-bars" aria-hidden="true">
+          <i class="real" style="width: 29.3%"></i>
+          <i class="pred" style="width: 31.6%"></i>
+        </span>
+        <span class="rec-num">wins back <b>8 min</b> on average, we predict <b>8 min</b>
+          <small class="muted">(76 tests)</small></span>
+      </li>
+      
+    </ul>
+    <p class="note">Green bar: real minutes won back. Blue bar: what Track Pulse predicted beforehand.</p>
+  </div>
+  
+</section>
+
+
+
+<details class="panel sections" id="sections">
+  <summary>Running time between stations, last 90 days</summary>
+  <p class="note">Where the timetable allows more time than trains usually need, a late train can win time back;
+    where it allows less, trains usually lose time.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>From</th><th>To</th><th>Timetable</th><th>Usually</th><th class="hide-sm">Slow days</th><th>Spare</th></tr></thead>
+    <tbody>
+    
+    <tr>
+      <td>Chennai Central</td><td>Arakkonam Jn</td>
+      <td class="num">58</td><td class="num">58</td>
+      <td class="num hide-sm muted">75</td>
+      <td class="num ">+0 min</td>
+    </tr>
+    
+    <tr>
+      <td>Arakkonam Jn</td><td>Tiruttani</td>
+      <td class="num">13</td><td class="num">16</td>
+      <td class="num hide-sm muted">19</td>
+      <td class="num loss-text">-3 min</td>
+    </tr>
+    
+    <tr>
+      <td>Tiruttani</td><td>Puttur</td>
+      <td class="num">28</td><td class="num">25</td>
+      <td class="num hide-sm muted">32</td>
+      <td class="num gain-text">+3 min</td>
+    </tr>
+    
+    <tr>
+      <td>Puttur</td><td>Renigunta Jn</td>
+      <td class="num">35</td><td class="num">26</td>
+      <td class="num hide-sm muted">38</td>
+      <td class="num gain-text">+9 min</td>
+    </tr>
+    
+    <tr>
+      <td>Renigunta Jn</td><td>Koduru</td>
+      <td class="num">34</td><td class="num">33</td>
+      <td class="num hide-sm muted">40</td>
+      <td class="num ">+1 min</td>
+    </tr>
+    
+    <tr>
+      <td>Koduru</td><td>Razampeta</td>
+      <td class="num">24</td><td class="num">25</td>
+      <td class="num hide-sm muted">31</td>
+      <td class="num ">-1 min</td>
+    </tr>
+    
+    <tr>
+      <td>Razampeta</td><td>Cuddapah</td>
+      <td class="num">43</td><td class="num">41</td>
+      <td class="num hide-sm muted">53</td>
+      <td class="num ">+2 min</td>
+    </tr>
+    
+    <tr>
+      <td>Cuddapah</td><td>Yerraguntla</td>
+      <td class="num">24</td><td class="num">36</td>
+      <td class="num hide-sm muted">47</td>
+      <td class="num loss-text">-12 min</td>
+    </tr>
+    
+    <tr>
+      <td>Yerraguntla</td><td>Tadipatri</td>
+      <td class="num">54</td><td class="num">46</td>
+      <td class="num hide-sm muted">58</td>
+      <td class="num gain-text">+8 min</td>
+    </tr>
+    
+    <tr>
+      <td>Tadipatri</td><td>Gooty Jn</td>
+      <td class="num">59</td><td class="num">39</td>
+      <td class="num hide-sm muted">53</td>
+      <td class="num gain-text">+20 min</td>
+    </tr>
+    
+    <tr>
+      <td>Gooty Jn</td><td>Guntakal Jn</td>
+      <td class="num">30</td><td class="num">26</td>
+      <td class="num hide-sm muted">35</td>
+      <td class="num gain-text">+4 min</td>
+    </tr>
+    
+    <tr>
+      <td>Guntakal Jn</td><td>Adoni</td>
+      <td class="num">44</td><td class="num">36</td>
+      <td class="num hide-sm muted">45</td>
+      <td class="num gain-text">+8 min</td>
+    </tr>
+    
+    <tr>
+      <td>Adoni</td><td>Manthralayam Rd</td>
+      <td class="num">29</td><td class="num">30</td>
+      <td class="num hide-sm muted">34</td>
+      <td class="num ">-1 min</td>
+    </tr>
+    
+    <tr>
+      <td>Manthralayam Rd</td><td>Raichur</td>
+      <td class="num">38</td><td class="num">19</td>
+      <td class="num hide-sm muted">26</td>
+      <td class="num gain-text">+19 min</td>
+    </tr>
+    
+    <tr>
+      <td>Raichur</td><td>Saidapur</td>
+      <td class="num">39</td><td class="num">36</td>
+      <td class="num hide-sm muted">51</td>
+      <td class="num gain-text">+4 min</td>
+    </tr>
+    
+    <tr>
+      <td>Saidapur</td><td>Yadgir</td>
+      <td class="num">18</td><td class="num">17</td>
+      <td class="num hide-sm muted">19</td>
+      <td class="num ">+1 min</td>
+    </tr>
+    
+    <tr>
+      <td>Yadgir</td><td>Wadi</td>
+      <td class="num">60</td><td class="num">34</td>
+      <td class="num hide-sm muted">42</td>
+      <td class="num gain-text">+26 min</td>
+    </tr>
+    
+    <tr>
+      <td>Wadi</td><td>Kalaburagi</td>
+      <td class="num">40</td><td class="num">34</td>
+      <td class="num hide-sm muted">41</td>
+      <td class="num gain-text">+6 min</td>
+    </tr>
+    
+    <tr>
+      <td>Kalaburagi</td><td>Solapur Jn</td>
+      <td class="num">85</td><td class="num">100</td>
+      <td class="num hide-sm muted">119</td>
+      <td class="num loss-text">-15 min</td>
+    </tr>
+    
+    <tr>
+      <td>Solapur Jn</td><td>Pune Jn</td>
+      <td class="num">235</td><td class="num">220</td>
+      <td class="num hide-sm muted">248</td>
+      <td class="num gain-text">+15 min</td>
+    </tr>
+    
+    <tr>
+      <td>Pune Jn</td><td>Lonavala</td>
+      <td class="num">55</td><td class="num">55</td>
+      <td class="num hide-sm muted">79</td>
+      <td class="num ">+0 min</td>
+    </tr>
+    
+    <tr>
+      <td>Lonavala</td><td>Kalyan Jn</td>
+      <td class="num">95</td><td class="num">106</td>
+      <td class="num hide-sm muted">118</td>
+      <td class="num loss-text">-11 min</td>
+    </tr>
+    
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Minutes. Slow days: 9 in 10 runs were at least this quick. API: <code>/api/trains/12164/sections</code></p>
+</details>
+
+<p class="note">Only stations that have reported in past runs can be predicted, so some routes end before the final station.</p>
+</div>
+</div>
+</main>
+  <footer class="wrap site-foot">
+    <p>Track Pulse is a Smart India Hackathon 2026 prototype for problem SIH26028, by Team Tech Sprints.</p>
+    <p>Run history from the Kaggle dataset “Indian Railways: stop-level delay history” (GPL-3.0), live positions from the
+      whereismytrain.in public cache with RailRadar as backup. Neither is official Indian Railways data.</p>
+  </footer>
+<script>
+  // Opening a train can take a few seconds the first time (its full route is fetched): say so.
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href^='/train/']");
+    if (!a || e.ctrlKey || e.metaKey) return;
+    document.body.insertAdjacentHTML("beforeend", "<p class='loading' role='status'>Loading the train’s route and arrival times…</p>");
+  });
+</script>
+<script>window.SNAPSHOT = {"taken": "06 Dec 2026, 02:36 IST", "trains": {"12007": "Mysuru Shatabdi", "12008": "Chennai Shatabdi", "12027": "Bengaluru Shatabdi", "12028": "Chennai Shatabdi", "12163": "Chennai Express", "12164": "Chennai Express", "12301": "Howrah Rajdhani", "12302": "Howrah Rajdhani", "12311": "Netaji Express", "12312": "Netaji Express", "12313": "Sealdah Rajdhani", "12314": "Sealdah Rajdhani", "12423": "Dibrugarh Rajdhani", "12424": "Dibrugarh Rajdhani", "12607": "Lalbagh SF Express", "12608": "Lalbagh SF Express", "12615": "Grand Trunk Express", "12616": "Grand Trunk Express", "12621": "Tamil Nadu Express", "12622": "Tamil Nadu Express", "12625": "Kerala Express", "12626": "Kerala Express", "12627": "Karnataka Express", "12628": "Karnataka Express", "12639": "Brindavan SF Express", "12640": "Brindavan SF Express", "12657": "Bengaluru SF Mail", "12658": "Chennai SF Mail", "12723": "Telangana Express", "12724": "Telangana Express", "12809": "Howrah Mail via Nagpur", "12810": "Howrah Mail via Nagpur", "12859": "Gitanjali Express", "12860": "Gitanjali Express", "12903": "Golden Temple Mail", "12904": "Golden Temple Mail", "12925": "Paschim Express", "12926": "Paschim Express", "12951": "Mumbai Rajdhani", "12952": "Mumbai Rajdhani", "12953": "August Kranti Rajdhani", "12954": "August Kranti Rajdhani", "16021": "Kaveri Express", "16022": "Kaveri Express", "22625": "Double Decker Express", "22626": "Double Decker Express"}, "stations": ["NGP", "MTJ", "ET", "BPQ", "BPL", "WL", "RDM", "SKZR", "CD", "SEGM", "BINA", "VGLJ", "AGC", "FDB", "NZM", "JL", "BSL", "CNB", "DHN", "GWL", "BZA", "MMR", "KOTA", "SWM", "BRC", "ST", "BVI", "RC", "YG", "WADI", "KLBG", "SUR", "KYN", "PRYJ", "GAYA", "ASN", "GZB", "UMB", "KMT", "MCI", "NDPM", "NLR", "GDR", "KPD", "MKU", "SEG", "AK", "BD", "WR", "BRD", "G", "RJN", "DURG", "R", "BSP", "RIG", "JSG", "ROU", "RTM", "NAD", "GGC", "HAN", "BXN", "BTE", "AD", "MALM", "PNME", "GMO", "DDU", "SZM", "SNP", "BDMJ", "PNP", "KUN", "KKDE", "CDG", "DGR", "HGT", "NRKR", "PAR"]};</script><script src="/static/snapshot.js"></script>
+</body>
+</html>
